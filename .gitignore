@@ -1,0 +1,24 @@
+# Compiled files
+target/
+*.class
+bin/
+
+# IDE files
+.settings/
+.project
+.classpath
+.idea/
+*.iml
+S
+# Logs
+*.log
+
+# Database config (if contains passwords)
+*.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven
+dependency-reduced-pom.xml

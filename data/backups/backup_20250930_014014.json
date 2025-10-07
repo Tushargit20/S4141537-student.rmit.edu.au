@@ -1,0 +1,17 @@
+{
+  "timestamp" : 1759176614256,
+  "wards" : [ ],
+  "patients" : [ ],
+  "staff" : [ {
+    "id" : "101",
+    "name" : "dipak",
+    "age" : 30,
+    "gender" : "M",
+    "username" : "dipas",
+    "password" : "Dipak@123",
+    "specialization" : "doctot",
+    "licenseNumber" : "43242",
+    "role" : "DOCTOR",
+    "active" : true
+  } ]
+}

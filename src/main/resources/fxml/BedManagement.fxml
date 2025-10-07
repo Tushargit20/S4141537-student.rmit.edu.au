@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.rmit.healthcare.controller.BedManagementController"
+            prefHeight="600.0" prefWidth="1000.0">
+    
+    <!-- Top: Header and Controls -->
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            
+            <!-- Title -->
+            <Label text="Bed Management" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+            
+            <!-- Control Bar -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <!-- Filter Controls -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Ward:"/>
+                    <ComboBox fx:id="wardFilterCombo" prefWidth="150"/>
+                    
+                    <CheckBox fx:id="showEmptyOnlyCheck" text="Available Only"/>
+                    <CheckBox fx:id="showIsolationOnlyCheck" text="Isolation Only"/>
+                    
+                    <Label text="Search:"/>
+                    <TextField fx:id="searchField" promptText="Patient name or ID" prefWidth="200"/>
+                </HBox>
+                
+                <!-- Spacer -->
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- Refresh Button -->
+                <Button fx:id="refreshButton" text="Refresh" onAction="#refreshView" 
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+            </HBox>
+            
+            <!-- Summary Stats -->
+            <HBox spacing="30" alignment="CENTER_LEFT">
+                <HBox spacing="5">
+                    <Label text="Total Beds:" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="totalBedsLabel" text="0"/>
+                </HBox>
+                <HBox spacing="5">
+                    <Label text="Occupied:" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="occupiedBedsLabel" text="0" style="-fx-text-fill: #f44336;"/>
+                </HBox>
+                <HBox spacing="5">
+                    <Label text="Available:" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="availableBedsLabel" text="0" style="-fx-text-fill: #4CAF50;"/>
+                </HBox>
+                <HBox spacing="5">
+                    <Label text="Isolation:" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="isolationBedsLabel" text="0/0" style="-fx-text-fill: #FF9800;"/>
+                </HBox>
+                <HBox spacing="5">
+                    <Label text="Occupancy:" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="occupancyRateLabel" text="0%"/>
+                    <ProgressBar fx:id="occupancyProgressBar" prefWidth="100"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- Center: Ward Display -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox fx:id="mainContainer" spacing="20">
+                <padding>
+                    <Insets top="10" right="15" bottom="10" left="15"/>
+                </padding>
+                
+                <!-- Wards Container -->
+                <HBox fx:id="wardsContainer" spacing="20" alignment="TOP_CENTER">
+                    <!-- Ward displays will be added programmatically -->
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <!-- Bottom: Legend and Actions -->
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            
+            <!-- Legend -->
+            <HBox fx:id="legendContainer" spacing="20" alignment="CENTER">
+                <!-- Legend items will be added programmatically -->
+            </HBox>
+            
+            <!-- Selected Bed Info Panel -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <VBox fx:id="bedInfoPanel" spacing="5" visible="false" 
+                      style="-fx-border-color: #ccc; -fx-padding: 10; -fx-border-radius: 5;">
+                    
+                    <Label text="Selected Bed Information" style="-fx-font-weight: bold;"/>
+                    <Separator/>
+                    
+                    <HBox spacing="10">
+                        <VBox spacing="3">
+                            <Label fx:id="selectedBedLabel" text="Bed: -"/>
+                            <Label fx:id="selectedRoomLabel" text="Room: -"/>
+                            <Label fx:id="selectedWardLabel" text="Ward: -"/>
+                        </VBox>
+                        
+                        <VBox spacing="3">
+                            <Label fx:id="selectedPatientLabel" text="Patient: -"/>
+                            <Label fx:id="selectedConditionLabel" text="Condition: -"/>
+                            <Label fx:id="selectedAdmissionLabel" text="Admitted: -"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox spacing="10">
+                        <Button fx:id="admitButton" text="Admit Patient" 
+                                onAction="#admitPatient"
+                                style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+                        <Button fx:id="transferButton" text="Transfer Patient" 
+                                onAction="#transferPatient"
+                                style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+                        <Button fx:id="dischargeButton" text="Discharge Patient" 
+                                onAction="#dischargePatient"
+                                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+                        <Button fx:id="viewDetailsButton" text="View Details" 
+                                onAction="#viewPatientDetails"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </bottom>
+    
+</BorderPane>

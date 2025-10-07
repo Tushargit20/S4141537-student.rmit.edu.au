@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.rmit.healthcare.controller.StaffController"
+      spacing="10" 
+      prefWidth="1200" 
+      prefHeight="800">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header -->
+    <Label text="Staff Management" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+    
+    <!-- Search and Filter Bar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search staff..." prefWidth="200"/>
+        <ComboBox fx:id="roleFilterCombo" promptText="Filter by Role"/>
+        <ComboBox fx:id="statusFilterCombo" promptText="Filter by Status"/>
+        <Button text="Search" onAction="#applyFilters"/>
+    </HBox>
+    
+    <!-- Main Content -->
+    <SplitPane dividerPositions="0.6" VBox.vgrow="ALWAYS">
+        <!-- Left: Staff Table -->
+        <VBox spacing="10">
+            <TableView fx:id="staffTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="staffIdColumn" text="ID" prefWidth="80"/>
+                    <TableColumn fx:id="staffNameColumn" text="Name" prefWidth="150"/>
+                    <TableColumn fx:id="staffRoleColumn" text="Role" prefWidth="100"/>
+                    <TableColumn fx:id="staffUsernameColumn" text="Username" prefWidth="100"/>
+                    <TableColumn fx:id="staffDepartmentColumn" text="Department" prefWidth="120"/>
+                    <TableColumn fx:id="staffStatusColumn" text="Status" prefWidth="80"/>
+                </columns>
+            </TableView>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="addStaffButton" text="Add Staff" onAction="#addStaff"/>
+                <Button fx:id="editStaffButton" text="Edit Staff" onAction="#editStaff"/>
+                <Button fx:id="deleteStaffButton" text="Delete Staff" onAction="#deleteStaff"/>
+                <Button fx:id="resetPasswordButton" text="Reset Password" onAction="#resetPassword"/>
+            </HBox>
+        </VBox>
+        
+        <!-- Right: Details and Shifts -->
+        <VBox spacing="10">
+            <!-- Staff Details Panel -->
+            <VBox fx:id="staffDetailsPanel" spacing="5" style="-fx-border-color: #ccc; -fx-padding: 10;">
+                <Label text="Staff Details" style="-fx-font-weight: bold;"/>
+                <Label fx:id="detailsNameLabel"/>
+                <Label fx:id="detailsIdLabel"/>
+                <Label fx:id="detailsRoleLabel"/>
+                <Label fx:id="detailsUsernameLabel"/>
+                <Label fx:id="detailsDepartmentLabel"/>
+                <Label fx:id="detailsAgeLabel"/>
+                <Label fx:id="detailsGenderLabel"/>
+                <Label fx:id="detailsStatusLabel"/>
+                <Label fx:id="detailsWeeklyHoursLabel"/>
+            </VBox>
+            
+            <!-- Shift Table -->
+            <Label text="Shifts" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="shiftTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="shiftDayColumn" text="Day" prefWidth="80"/>
+                    <TableColumn fx:id="shiftStartColumn" text="Start" prefWidth="70"/>
+                    <TableColumn fx:id="shiftEndColumn" text="End" prefWidth="70"/>
+                    <TableColumn fx:id="shiftTypeColumn" text="Type" prefWidth="80"/>
+                    <TableColumn fx:id="shiftHoursColumn" text="Hours" prefWidth="60"/>
+                </columns>
+            </TableView>
+            
+            <!-- Shift Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="addShiftButton" text="Add Shift" onAction="#addShift"/>
+                <Button fx:id="removeShiftButton" text="Remove Shift" onAction="#removeShift"/>
+                <Button fx:id="generateShiftsButton" text="Generate Shifts" onAction="#generateShifts"/>
+                <Button fx:id="checkComplianceButton" text="Check Compliance" onAction="#checkCompliance"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+</VBox>

@@ -1,0 +1,299 @@
+{
+  "timestamp" : 1759176639663,
+  "wards" : [ {
+    "wardId" : "W1",
+    "wardName" : "Ward 1",
+    "wardType" : "GENERAL",
+    "floor" : 0,
+    "description" : null,
+    "rooms" : [ {
+      "roomId" : "W1R1",
+      "wardId" : "W1",
+      "beds" : [ {
+        "bedId" : "W1-W1R1-B1",
+        "roomId" : "W1R1",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W1-W1R1-B2",
+        "roomId" : "W1R1",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W1-W1R1-B3",
+        "roomId" : "W1R1",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W1-W1R1-B4",
+        "roomId" : "W1R1",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 4,
+      "availableCount" : 4,
+      "occupiedCount" : 0,
+      "isolationRoom" : false
+    }, {
+      "roomId" : "W1R2",
+      "wardId" : "W1",
+      "beds" : [ {
+        "bedId" : "W1-W1R2-B1",
+        "roomId" : "W1R2",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W1-W1R2-B2",
+        "roomId" : "W1R2",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 2,
+      "availableCount" : 2,
+      "occupiedCount" : 0,
+      "isolationRoom" : false
+    }, {
+      "roomId" : "W1R3",
+      "wardId" : "W1",
+      "beds" : [ {
+        "bedId" : "W1-W1R3-B1",
+        "roomId" : "W1R3",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W1-W1R3-B2",
+        "roomId" : "W1R3",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W1-W1R3-B3",
+        "roomId" : "W1R3",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 3,
+      "availableCount" : 3,
+      "occupiedCount" : 0,
+      "isolationRoom" : false
+    }, {
+      "roomId" : "W1R4",
+      "wardId" : "W1",
+      "beds" : [ {
+        "bedId" : "W1-W1R4-B1",
+        "roomId" : "W1R4",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 1,
+      "availableCount" : 1,
+      "occupiedCount" : 0,
+      "isolationRoom" : true
+    }, {
+      "roomId" : "W1R5",
+      "wardId" : "W1",
+      "beds" : [ {
+        "bedId" : "W1-W1R5-B1",
+        "roomId" : "W1R5",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 1,
+      "availableCount" : 1,
+      "occupiedCount" : 0,
+      "isolationRoom" : true
+    }, {
+      "roomId" : "W1R6",
+      "wardId" : "W1",
+      "beds" : [ {
+        "bedId" : "W1-W1R6-B1",
+        "roomId" : "W1R6",
+        "wardId" : "W1",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 1,
+      "availableCount" : 1,
+      "occupiedCount" : 0,
+      "isolationRoom" : true
+    } ],
+    "occupiedBeds" : 0,
+    "totalBeds" : 12
+  }, {
+    "wardId" : "W2",
+    "wardName" : "Ward 2",
+    "wardType" : "GENERAL",
+    "floor" : 0,
+    "description" : null,
+    "rooms" : [ {
+      "roomId" : "W2R1",
+      "wardId" : "W2",
+      "beds" : [ {
+        "bedId" : "W2-W2R1-B1",
+        "roomId" : "W2R1",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W2-W2R1-B2",
+        "roomId" : "W2R1",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W2-W2R1-B3",
+        "roomId" : "W2R1",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 3,
+      "availableCount" : 3,
+      "occupiedCount" : 0,
+      "isolationRoom" : false
+    }, {
+      "roomId" : "W2R2",
+      "wardId" : "W2",
+      "beds" : [ {
+        "bedId" : "W2-W2R2-B1",
+        "roomId" : "W2R2",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W2-W2R2-B2",
+        "roomId" : "W2R2",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 2,
+      "availableCount" : 2,
+      "occupiedCount" : 0,
+      "isolationRoom" : false
+    }, {
+      "roomId" : "W2R3",
+      "wardId" : "W2",
+      "beds" : [ {
+        "bedId" : "W2-W2R3-B1",
+        "roomId" : "W2R3",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W2-W2R3-B2",
+        "roomId" : "W2R3",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W2-W2R3-B3",
+        "roomId" : "W2R3",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      }, {
+        "bedId" : "W2-W2R3-B4",
+        "roomId" : "W2R3",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 4,
+      "availableCount" : 4,
+      "occupiedCount" : 0,
+      "isolationRoom" : false
+    }, {
+      "roomId" : "W2R4",
+      "wardId" : "W2",
+      "beds" : [ {
+        "bedId" : "W2-W2R4-B1",
+        "roomId" : "W2R4",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 1,
+      "availableCount" : 1,
+      "occupiedCount" : 0,
+      "isolationRoom" : true
+    }, {
+      "roomId" : "W2R5",
+      "wardId" : "W2",
+      "beds" : [ {
+        "bedId" : "W2-W2R5-B1",
+        "roomId" : "W2R5",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 1,
+      "availableCount" : 1,
+      "occupiedCount" : 0,
+      "isolationRoom" : true
+    }, {
+      "roomId" : "W2R6",
+      "wardId" : "W2",
+      "beds" : [ {
+        "bedId" : "W2-W2R6-B1",
+        "roomId" : "W2R6",
+        "wardId" : "W2",
+        "occupant" : null,
+        "available" : true,
+        "occupied" : false
+      } ],
+      "capacity" : 1,
+      "availableCount" : 1,
+      "occupiedCount" : 0,
+      "isolationRoom" : true
+    } ],
+    "occupiedBeds" : 0,
+    "totalBeds" : 12
+  } ],
+  "patients" : [ ],
+  "staff" : [ {
+    "id" : "101",
+    "name" : "dipak",
+    "age" : 30,
+    "gender" : "M",
+    "username" : "dipas",
+    "password" : "Dipak@123",
+    "specialization" : "doctot",
+    "licenseNumber" : "43242",
+    "role" : "DOCTOR",
+    "active" : true
+  } ]
+}

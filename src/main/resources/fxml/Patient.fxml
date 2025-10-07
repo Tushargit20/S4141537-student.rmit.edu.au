@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.rmit.healthcare.controller.PatientController"
+      spacing="10" 
+      prefWidth="1200" 
+      prefHeight="800">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Patient Management" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+        <Label fx:id="patientCountLabel" text="Total Patients: 0"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Admit New Patient" onAction="#showAddPatientDialog" 
+                style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+    </HBox>
+    
+    <!-- Search and Filter -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search patients..." prefWidth="300"/>
+        <ComboBox fx:id="filterComboBox" promptText="Filter by Ward"/>
+        <Button text="Search" onAction="#searchPatients"/>
+    </HBox>
+    
+    <!-- Main Content -->
+    <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS">
+        <!-- Left: Patient Table -->
+        <TableView fx:id="patientTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="nameColumn" text="Name" prefWidth="150"/>
+                <TableColumn fx:id="ageColumn" text="Age" prefWidth="60"/>
+                <TableColumn fx:id="genderColumn" text="Gender" prefWidth="70"/>
+                <TableColumn fx:id="bedColumn" text="Bed" prefWidth="100"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+            </columns>
+        </TableView>
+        
+        <!-- Right: Patient Details -->
+        <VBox spacing="10">
+            <Label text="Patient Details" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            
+            <GridPane hgap="10" vgap="10">
+                <Label text="Patient ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="patientIdField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                
+                <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="firstNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                
+                <Label text="Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="lastNameField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                
+                <Label text="Gender:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <HBox GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <RadioButton fx:id="maleRadio" text="Male">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="genderGroup"/>
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="femaleRadio" text="Female" toggleGroup="$genderGroup"/>
+                </HBox>
+                
+                <Label text="Medical Condition:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextArea fx:id="medicalConditionArea" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                
+                <CheckBox fx:id="needsIsolationCheckbox" text="Needs Isolation" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            </GridPane>
+            
+            <!-- Bed Assignment -->
+            <VBox spacing="5">
+                <Label text="Bed Assignment" style="-fx-font-weight: bold;"/>
+                <Label fx:id="currentBedLabel" text="Current Bed: Not Assigned"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="wardComboBox" promptText="Select Ward"/>
+                    <ComboBox fx:id="roomComboBox" promptText="Select Room"/>
+                    <ComboBox fx:id="bedComboBox" promptText="Select Bed"/>
+                    <Button text="Assign Bed" onAction="#assignBed"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="saveButton" text="Save" onAction="#savePatient"/>
+                <Button fx:id="cancelButton" text="Cancel" onAction="#cancelEdit"/>
+                <Button fx:id="dischargeButton" text="Discharge" onAction="#dischargePatient"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+    
+    <!-- Status Bar -->
+    <HBox>
+        <Label fx:id="statusMessageLabel"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lastUpdatedLabel"/>
+    </HBox>
+</VBox>
